@@ -23,8 +23,7 @@ class TestRegistration:
         WebDriverWait(driver_registration, 3).until(expected_conditions.url_contains("login"))
 
         assert len(driver_registration.find_elements(By.XPATH, locators.register_form_input)) == 2
-        assert driver_registration.find_element(By.XPATH, locators.signin_button_login) is not None
-        driver_registration.quit() 
+        assert driver_registration.find_element(By.XPATH, locators.signin_button_login).text == 'Войти'
 
 
     @pytest.mark.parametrize("passwd_len", [6, 7])
@@ -40,7 +39,6 @@ class TestRegistration:
         WebDriverWait(driver_registration, 3)
 
         assert 'register' in driver_registration.current_url 
-        driver_registration.quit() 
 
     @pytest.mark.parametrize("passwd_len", [1, 2, 3, 4, 5])
     def test_registration_short_password(self, driver_registration, passwd_len):
@@ -57,5 +55,4 @@ class TestRegistration:
         WebDriverWait(driver_registration, 3)
 
         assert 'register' in driver_registration.current_url
-        assert driver_registration.find_element(By.XPATH, locators.incorrect_passwd_label) is not None
-        driver_registration.quit() 
+        assert driver_registration.find_element(By.XPATH, locators.incorrect_passwd_label).text == 'Некорректный пароль'

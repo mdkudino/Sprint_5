@@ -2,12 +2,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 import locators
+import urls
 
 class TestSignin:
 
     _login = "masha_ivanova_29@yandex.ru"
     _passwd = "525525"
-    _main_url = "https://stellarburgers.nomoreparties.site/"
 
     def login(self, driver):
         input_edits = driver.find_elements(By.XPATH, locators.signin_form_input)
@@ -15,7 +15,7 @@ class TestSignin:
         input_edits[1].send_keys(self._passwd)
 
         driver.find_element(By.XPATH, locators.signin_button_login).click()
-        WebDriverWait(driver, 3).until(expected_conditions.url_to_be(self._main_url))
+        WebDriverWait(driver, 3).until(expected_conditions.url_to_be(urls.url_main))
 
 
     def test_signin_button(self, driver_signin):
@@ -25,8 +25,7 @@ class TestSignin:
 
         self.login(driver_signin)
 
-        assert driver_signin.find_element(By.XPATH, locators.order_button) is not None
-        driver_signin.quit()
+        assert driver_signin.find_element(By.XPATH, locators.order_button).text == 'Оформить заказ'
 
     def test_account_button(self, driver_signin):
 
@@ -35,8 +34,7 @@ class TestSignin:
 
         self.login(driver_signin)
 
-        assert driver_signin.find_element(By.XPATH, locators.order_button) is not None
-        driver_signin.quit() 
+        assert driver_signin.find_element(By.XPATH, locators.order_button).text == 'Оформить заказ'
 
     def test_signin_button_in_register_form(self, driver_registration):
 
@@ -45,8 +43,7 @@ class TestSignin:
 
         self.login(driver_registration)
 
-        assert driver_registration.find_element(By.XPATH, locators.order_button) is not None
-        driver_registration.quit() 
+        assert driver_registration.find_element(By.XPATH, locators.order_button).text == 'Оформить заказ'
 
 
     def test_signin_button_in_forgot_password_form(self, driver_forgot_password):
@@ -56,5 +53,4 @@ class TestSignin:
 
         self.login(driver_forgot_password)
 
-        assert driver_forgot_password.find_element(By.XPATH, locators.order_button) is not None
-        driver_forgot_password.quit() 
+        assert driver_forgot_password.find_element(By.XPATH, locators.order_button).text == 'Оформить заказ'
